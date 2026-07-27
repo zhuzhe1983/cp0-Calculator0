@@ -53,7 +53,7 @@ int main()
     calculator::load_tca8418_keymap("/path/that/does/not/exist");
     const std::vector<std::pair<uint32_t, uint32_t>> default_keys = {
         {26, '!'}, {27, '@'}, {39, '#'}, {40, '$'}, {41, '%'}, {43, '^'},
-        {51, '&'}, {52, '*'}, {53, '('}, {54, ')'}, {55, '~'}, {69, '`'},
+        {51, '&'}, {52, '*'}, {53, '('}, {94, ')'}, {55, '~'}, {69, '`'},
         {70, '_'}, {71, '-'}, {72, '+'}, {73, '='}, {74, '['}, {75, ']'},
         {76, '{'}, {77, '}'}, {79, ';'}, {80, ':'}, {81, '\''}, {82, '"'},
         {83, '<'}, {85, '>'}, {86, '\\'}, {89, '|'}, {90, ','}, {91, '.'},
@@ -62,6 +62,7 @@ int main()
     for (const auto &entry : default_keys) {
         expect_mapping(entry.first, entry.second);
     }
+    expect_unmapped(54);
 
     const std::string path = make_temporary_file(
         "# test override\n"

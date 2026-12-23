@@ -277,10 +277,22 @@ static void keypad_read_cb(lv_indev_t *, lv_indev_data_t *data)
     pthread_mutex_unlock(&g_key_mutex);
 }
 
+static const char *resolve_keyboard_device(void)
+{
+    const char *env = getenv("LV_LINUX_KEYBOARD_DEVICE");
+    if (env && env[0] != '\0') {
+        return env;
+    }
+    if (access("/dev/input/cardputer-zero-internal", R_OK) == 0) {
+        return "/dev/input/cardputer-zero-internal";
+    }
+    return "/dev/input/by-path/platform-3f804000.i2c-event";
+}
+
 static void lv_linux_indev_init(void)
 {
     const char *mouse_device = getenv_default("LV_LINUX_MOUSE_DEVICE", NULL);
-    const char *keyboard_device = getenv_default("LV_LINUX_KEYBOARD_DEVICE", "/dev/input/by-path/platform-3f804000.i2c-event");
+    const char *keyboard_device = resolve_keyboard_device();
 
     lv_indev_t *touch = NULL;
     if (mouse_device)
@@ -303,13 +315,19 @@ static void lv_linux_indev_init(void)
 #if LV_USE_LINUX_FBDEV
 static void lv_linux_disp_init(void)
 {
-    // export LV_LINUX_FBDEV_DEVICE="/dev/fb$(grep 'fb_st7789v' /proc/fb | awk '{print $1}')"
-    const char *device = NULL;
+    const char *device = getenv("APPLAUNCH_LINUX_FBDEV_DEVICE");
+    if (device == NULL || device[0] == '\0') {
+        device = getenv("LV_LINUX_FBDEV_DEVICE");
+    }
     char fbdev[64] = {0};
-    device = getenv_default("LV_LINUX_FBDEV_DEVICE", NULL);
-    if ((device == NULL) && (get_st7789v_fbdev(fbdev, sizeof(fbdev)) == 0))
-    {
-        device = fbdev;
+    if (device == NULL || device[0] == '\0') {
+        if (access("/dev/fb_lcd", W_OK) == 0) {
+            device = "/dev/fb_lcd";
+        } else if (get_st7789v_fbdev(fbdev, sizeof(fbdev)) == 0) {
+            device = fbdev;
+        } else {
+            device = "/dev/fb0";
+        }
     }
     printf("Using framebuffer device: %s\n", device);
     lv_display_t *disp = lv_linux_fbdev_create();

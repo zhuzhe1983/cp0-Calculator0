@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Calculator Classic
+Comment=Classic full-grid scientific calculator for CardputerZero
+Exec=/usr/share/APPLaunch/bin/cp0-calculator0
+Icon=share/images/cp0-calculator0.png
+Terminal=false
+Categories=Utility;

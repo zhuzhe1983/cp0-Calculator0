@@ -4,7 +4,7 @@
   "package": "cp0-calculator0",
   "package_name": "cp0-calculator0",
   "bin_name": "cp0-calculator0",
-  "version": "1.0.0-m5stack1",
+  "version": "1.0.1-m5stack1",
   "maintainer": "Zhu Zhe <zhuzhe1983@users.noreply.github.com>",
   "homepage": "https://github.com/zhuzhe1983/cp0-Calculator0",
   "description": "Classic full-keypad scientific calculator for CardputerZero featuring an iOS-inspired 44-key visual grid, trigonometric/logarithmic/power functions, Ans memory, Deg/Rad toggle, TCA8418 hardware keyboard mapping, and melodic keypad sound effects.",
